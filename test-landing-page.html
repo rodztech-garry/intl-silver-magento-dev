@@ -1,0 +1,1145 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>International Silver Landing Page</title>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;600&family=Open+Sans:wght@400;600&display=swap"
+        rel="stylesheet">
+
+    <style>
+        /* --- RESET & BASE STYLES --- */
+        :root {
+            --primary-serif: 'Playfair Display', serif;
+            --primary-sans: 'Open Sans', sans-serif;
+            --text-color: #333;
+            --accent-orange: #E9C48C;
+        }
+
+        body {
+            margin: 0;
+            padding: 0;
+            font-family: var(--primary-sans);
+            background-color: #fff;
+            color: var(--text-color);
+            line-height: 1.6;
+        }
+
+        .page-wrapper {
+            max-width: 1440px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        .columns {
+            display: flex;
+            gap: 20px;
+            margin-top: 20px;
+        }
+
+        .sidebar-main {
+            flex: 0 0 240px;
+            border-right: 1px solid #eee;
+            padding-right: 15px;
+        }
+
+        .sidebar-placeholder {
+            color: #999;
+            font-size: 14px;
+            font-weight: bold;
+            text-transform: uppercase;
+        }
+
+        .column.main {
+            flex: 1;
+            min-width: 0;
+        }
+
+        /* --- HERO SECTION --- */
+        .hero-banner img {
+            width: 100%;
+            height: auto;
+            display: block;
+            background-color: #f5f5f5;
+        }
+
+        /* --- WHY CHOOSE US SECTION --- */
+        .why-section {
+            display: flex;
+            /* Reverted to flex-start as requested */
+            align-items: flex-start;
+            justify-content: space-between;
+            gap: 40px;
+            /* Ensure the section itself has no extra padding that exceeds the image height */
+            padding: 0;
+        }
+
+        .why-content {
+            flex: 1;
+        }
+
+        .why-content h2 {
+            font-family: var(--primary-serif);
+            font-size: 38px;
+            line-height: 1.2;
+            /* 0 top margin ensures the top of the text is 1:1 with the top of the image */
+            margin: 0 0 20px 0;
+            color: #000;
+            padding-bottom: 15px;
+            border-bottom: 5px solid var(--accent-orange);
+            display: inline-block;
+        }
+
+        .why-content p {
+            font-size: 16px;
+            margin: 30px 0 60px 0;
+            max-width: 500px;
+            color: #555;
+        }
+
+        .btn-black {
+            display: inline-block;
+            background: #2b2b2b;
+            color: #fff;
+            padding: 16px 35px;
+            text-decoration: none;
+            font-weight: 600;
+            border-radius: 50px;
+            text-transform: uppercase;
+            font-size: 13px;
+            letter-spacing: 0.5px;
+        }
+
+        .why-image {
+            flex: 1;
+            text-align: right;
+        }
+
+        .why-image img {
+            max-width: 100%;
+            height: auto;
+            /* display: block removes the small gap browsers add to the bottom of images */
+            display: block;
+        }
+
+        /* --- ICON GRID --- */
+        .icon-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 60px 40px;
+            padding: 120px 0 0 0;
+        }
+
+        .icon-item {
+            display: flex;
+            flex-direction: row;
+            align-items: flex-start;
+            text-align: left;
+            gap: 15px;
+        }
+
+        .icon-item img {
+            width: 70px;
+            height: auto;
+            flex-shrink: 0;
+        }
+
+        .icon-text h4 {
+            font-size: 16px;
+            margin: 0 0 8px 0;
+            font-weight: 700;
+            color: #333;
+        }
+
+        .icon-text p {
+            font-size: 14px;
+            color: #555;
+            margin: 0;
+            line-height: 1.4;
+        }
+
+        /* --- NEW GRADIENT SECTION --- */
+        .sterilized-intro {
+            position: relative;
+            text-align: center;
+            padding: 120px 20px;
+            /* 1. The Radial Gradient Color */
+            background: radial-gradient(circle at center, #ffffff 0%, #ffffff 25%, #e2e2e2 100%);
+
+            /* 2. The Blurred Edge Effect (Feathering the top and bottom) */
+            mask-image: linear-gradient(to bottom, transparent 0%, black 15%, black 85%, transparent 100%);
+            -webkit-mask-image: linear-gradient(to bottom, transparent 0%, black 15%, black 85%, transparent 100%);
+        }
+
+        .sterilized-intro h2 {
+            font-family: var(--primary-serif);
+            font-size: 36px;
+            margin: 0 0 10px;
+            color: #111;
+        }
+
+        .sterilized-intro .subtitle {
+            font-size: 18px;
+            color: #444;
+            margin-bottom: 40px;
+        }
+
+        .collection-includes {
+            font-weight: 600;
+            font-size: 20px;
+            margin-bottom: 30px;
+            color: #222;
+        }
+
+        .bullet-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            max-width: 680px;
+            margin: 0 auto;
+            text-align: left;
+            gap: 18px 30px;
+        }
+
+        .bullet-item {
+            font-size: 14px;
+            position: relative;
+            padding-left: 20px;
+            color: #222;
+        }
+
+        .bullet-item::before {
+            content: "•";
+            position: absolute;
+            left: 0;
+            font-weight: bold;
+        }
+
+        /* --- INVENTORY NOTE --- */
+        .inventory-note {
+            text-align: center;
+            padding: 0 20px 60px 20px;
+        }
+
+        .inventory-note p {
+            font-size: 18px;
+            color: #222;
+            margin: 0;
+            line-height: 1.5;
+        }
+
+        /* --- PRODUCT GRID SECTION --- */
+        .product-section {
+            padding: 0;
+        }
+
+        .product-grid {
+            display: grid;
+            grid-template-columns: repeat(8, 1fr);
+            gap: 40px 10px;
+        }
+        
+        .product-card {
+            text-align: center;
+            font-family: var(--primary-sans);
+            text-decoration: none;
+            color: inherit;
+            display: flex;
+            flex-direction: column;
+            padding: 15px 10px;
+            background-color: #fff;
+            border: 1px solid transparent;
+            position: relative;
+            z-index: 1;
+            transition: box-shadow 0.2s ease, border-color 0.2s ease;
+        }
+        .product-card:hover {
+            z-index: 10;
+            box-shadow: 6px 8px 25px rgba(0, 0, 0, 0.12);
+            border-color: #eaeaea;
+        }
+        .product-image {
+            width: 100%;
+            height: auto;
+            aspect-ratio: 1;
+            object-fit: contain;
+            margin-bottom: 15px;
+        }
+        .product-sku {
+            font-size: 16px;
+            font-weight: 600;
+            color: #333;
+            margin-bottom: 2px;
+        }
+        .product-price-label {
+            font-size: 11px;
+            color: #888;
+            margin-bottom: 0;
+        }
+        .product-price {
+            font-size: 16px;
+            font-weight: 600;
+            color: #333;
+            margin-bottom: 20px;
+        }
+        .product-alert {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 5px;
+            margin-bottom: 15px;
+        }
+        .product-alert span {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 18px;
+            height: 18px;
+            background-color: #d4d4d4;
+            color: #fff;
+            font-weight: bold;
+            font-size: 12px;
+        }
+        .product-title {
+            font-size: 10px;
+            color: #888;
+            text-transform: uppercase;
+            line-height: 1.4;
+            margin-bottom: 10px;
+            display: -webkit-box;
+            -webkit-line-clamp: 3;
+            line-clamp: 3;
+            -webkit-box-orient: vertical;
+            overflow: hidden;
+            transition: color 0.2s ease;
+        }
+        .product-card:hover .product-title {
+            display: block;
+            overflow: visible;
+        }
+        .product-details {
+            font-size: 9px;
+            color: #555;
+            line-height: 1.3;
+        }
+
+        /* --- FEATURE ROWS SECTION --- */
+        .feature-rows-section {
+            padding: 0 20px;
+        }
+        .feature-row {
+            display: flex;
+            align-items: center;
+            gap: 60px;
+            max-width: 1050px;
+            margin-left: auto;
+            margin-right: auto;
+            margin-bottom: 180px;
+        }
+        .feature-row:last-child {
+            margin-bottom: 0;
+        }
+        .feature-row.reverse {
+            flex-direction: row-reverse;
+        }
+        .feature-content {
+            flex: 1;
+        }
+        .feature-image {
+            flex: 1;
+        }
+        .feature-image img {
+            width: 100%;
+            height: auto;
+            display: block;
+        }
+        .feature-content h2 {
+            font-family: var(--primary-serif);
+            font-size: 38px;
+            color: #111;
+            margin: 0 0 10px 0;
+            line-height: 1.2;
+            font-weight: 500;
+        }
+        .feature-content .intro-text {
+            font-size: 16px;
+            color: #333;
+            margin-bottom: 20px;
+            line-height: 1.5;
+        }
+        .feature-divider {
+            height: 3px;
+            width: 100%;
+            background-color: var(--accent-orange);
+            margin-bottom: 25px;
+        }
+        .feature-list {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+        }
+        .feature-list li {
+            font-size: 15px;
+            color: #222;
+            margin-bottom: 12px;
+            position: relative;
+            padding-left: 15px;
+            line-height: 1.4;
+        }
+        .feature-list li::before {
+            content: "•";
+            position: absolute;
+            left: 0;
+            font-weight: bold;
+            color: #222;
+        }
+
+        /* --- CTA SECTION --- */
+        .cta-section {
+            position: relative;
+            text-align: center;
+            padding: 0 20px;
+            background: radial-gradient(circle at center, #ffffff 0%, #ffffff 25%, #e2e2e2 100%);
+            mask-image: linear-gradient(to bottom, transparent 0%, black 15%, black 85%, transparent 100%);
+            -webkit-mask-image: linear-gradient(to bottom, transparent 0%, black 15%, black 85%, transparent 100%);
+        }
+        .cta-section h2 {
+            font-family: var(--primary-serif);
+            font-size: 38px;
+            color: #111;
+            margin: 0 0 10px 0;
+            line-height: 1.2;
+            font-weight: 500;
+            padding-top: 120px;
+        }
+        .cta-section .cta-subtitle {
+            font-size: 16px;
+            color: #222;
+            margin-bottom: 35px;
+            line-height: 1.5;
+        }
+        .cta-btn {
+            display: inline-block;
+            background-color: #333;
+            color: #fff;
+            font-size: 17px;
+            font-weight: 600;
+            text-decoration: none;
+            padding: 16px 40px;
+            border-radius: 50px;
+            transition: background-color 0.2s ease, transform 0.2s ease;
+            margin-bottom: 120px;
+        }
+        .cta-btn:hover {
+            background-color: #111;
+            transform: scale(1.02);
+        }
+
+        /* --- TESTIMONIALS SECTION --- */
+        .testimonials-section {
+            padding: 120px 20px;
+            text-align: center;
+        }
+        .testimonials-section h2 {
+            font-family: var(--primary-sans);
+            font-size: 34px;
+            color: #111;
+            margin-bottom: 50px;
+            font-weight: 500;
+        }
+        .testimonials-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 25px;
+            max-width: 1100px;
+            margin: 0 auto;
+        }
+        .testimonial-card {
+            background-color: #ebe7e0;
+            border-radius: 10px;
+            padding: 30px;
+            text-align: left;
+        }
+        .testimonial-author {
+            font-size: 15px;
+            color: #222;
+            margin-bottom: 12px;
+        }
+        .testimonial-stars {
+            color: #ffb800;
+            font-size: 20px;
+            letter-spacing: 2px;
+            margin-bottom: 15px;
+        }
+        .testimonial-text {
+            font-size: 13px;
+            color: #444;
+            line-height: 1.5;
+        }
+
+        /* --- SPACING GUIDE --- */
+        .spacer-180 {
+            height: 180px;
+            width: 100%;
+        }
+
+        .spacer-120 {
+            height: 120px;
+            width: 100%;
+        }
+
+        .spacer-60 {
+            height: 60px;
+            width: 100%;
+        }
+
+        @media screen and (max-width: 1024px) {
+            .columns {
+                flex-direction: column;
+            }
+
+            .sidebar-main {
+                display: none;
+            }
+
+            .why-section {
+                flex-direction: column;
+                text-align: center;
+            }
+
+            .why-content p {
+                margin: 25px auto 30px;
+            }
+
+            .icon-grid {
+                grid-template-columns: repeat(2, 1fr);
+                padding: 60px 0;
+            }
+
+            .sterilized-intro {
+                padding: 60px 20px;
+            }
+
+            .bullet-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .inventory-note {
+                padding-bottom: 60px;
+            }
+
+            .spacer-120 {
+                height: 60px;
+            }
+
+            .why-image {
+                text-align: center;
+                width: 100%;
+                margin-top: 30px;
+            }
+            .product-grid {
+                grid-template-columns: repeat(4, 1fr);
+                gap: 30px 10px;
+            }
+            
+            .feature-row, .feature-row.reverse {
+                flex-direction: column;
+                text-align: center;
+                gap: 30px;
+            }
+            .feature-list {
+                text-align: left;
+                display: inline-block;
+            }
+            .feature-list-flex {
+                flex-direction: column;
+                gap: 0 !important;
+            }
+            .testimonials-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media screen and (max-width: 600px) {
+            .product-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="page-wrapper">
+        <main class="columns">
+
+            <div class="sidebar sidebar-main">
+                <div class="sidebar-placeholder">PRODUCTS (Global)</div>
+            </div>
+
+            <div class="column main">
+
+                <section class="hero-banner">
+                    <img src="./hero_image.png" alt="Sterilized Body Jewelry">
+                </section>
+
+                <div class="spacer-120"></div>
+
+                <section class="why-section">
+                    <div class="why-content">
+                        <h2>Why US Studios Choose<br>International Silver</h2>
+                        <p>For over 28 years, International Silver has supplied professional piercers across the United
+                            States with reliable, consistent, wholesale body jewelry. Our sterilized line is designed
+                            for studios that require efficiency, safety, and strict quality standards.</p>
+                        <a href="#" class="btn-black">Create Wholesaler Account</a>
+                    </div>
+                    <div class="why-image">
+                        <img src="./jewelry_image.png" alt="Jewelry Display">
+                    </div>
+                </section>
+
+                <section class="icon-grid">
+                    <div class="icon-item">
+                        <img src="./EO-Gas Medical Sterilization.png" alt="EO-Gas Medical Sterilization">
+                        <div class="icon-text">
+                            <h4>EO-Gas Medical Sterilization</h4>
+                            <p>Sterilized at a specialized medical facility using certified EO-Gas procedures. Each
+                                piece is individually packaged and sealed.</p>
+                        </div>
+                    </div>
+                    <div class="icon-item">
+                        <img src="./Implant-Grade Materials.png" alt="Implant-Grade Materials">
+                        <div class="icon-text">
+                            <h4>Implant-Grade Materials</h4>
+                            <p>Core lines available in G23 Titanium ASTM F-136 and 316L Surgical Steel, tested to meet
+                                American safety standards.</p>
+                        </div>
+                    </div>
+                    <div class="icon-item">
+                        <img src="./Dedicated US Sales Support.png" alt="Dedicated US Sales Support">
+                        <div class="icon-text">
+                            <h4>Dedicated US Sales Support</h4>
+                            <p>Our Manhattan-based team provides expert guidance on products, sizing, trends, and
+                                logistics.</p>
+                        </div>
+                    </div>
+                    <div class="icon-item">
+                        <img src="./Ready-To-Ship Inventory.png" alt="Ready-To-Ship Inventory">
+                        <div class="icon-text">
+                            <h4>Ready-To-Ship Inventory</h4>
+                            <p>Over 10,000 styles in stock. Reliable restocking with consistent core lines that remain
+                                available long term.</p>
+                        </div>
+                    </div>
+                    <div class="icon-item">
+                        <img src="./Strict 10-Person QC Team.png" alt="Strict 10-Person QC Team">
+                        <div class="icon-text">
+                            <h4>Strict 10-Person QC Team</h4>
+                            <p>Every item is double-checked for polish quality, threading precision, stone security, and
+                                finish integrity before shipping.</p>
+                        </div>
+                    </div>
+                    <div class="icon-item">
+                        <img src="./Immediate Replacement If Lost.png" alt="Immediate Replacement If Lost">
+                        <div class="icon-text">
+                            <h4>Immediate Replacement If Lost</h4>
+                            <p>If a parcel is lost in transit, we reship immediately at no extra cost.</p>
+                        </div>
+                    </div>
+                </section>
+
+                <div class="spacer-120"></div>
+
+                <section class="sterilized-intro">
+                    <h2>Sterilized Wholesale Body Jewelry – Ready to Ship</h2>
+                    <div class="subtitle">Individually sealed • Clinical-grade sterilization • Professional use only
+                    </div>
+
+                    <div class="collection-includes">Our sterilized collection includes:</div>
+
+                    <div class="bullet-grid">
+                        <div class="bullet-item">Certified G23 titanium ASTM F-136</div>
+                        <div class="bullet-item">Mirror-polished 316l surgical steel</div>
+                        <div class="bullet-item">Labrets – threaded & push-fit</div>
+                        <div class="bullet-item">Hoops and horseshoes</div>
+                        <div class="bullet-item">Straight, curved & industrial barbells</div>
+                        <div class="bullet-item">Multiple gauges, lengths, and color options</div>
+                    </div>
+                </section>
+
+                <section class="inventory-note">
+                    <p>All products are packed by size and color to simplify<br>inventory management and retail display setup.</p>
+                </section>
+
+                <section class="product-section">
+                    <div class="product-grid">
+                        <!-- Product 1 -->
+                        <a href="#" class="product-card">
+                            <img src="https://dummyimage.com/400x400/f8f8f8/333333.png&text=Horseshoe+Ring" alt="Jewelry" class="product-image">
+                            <div class="product-sku">UCB18CN</div>
+                            <div class="product-price-label">As low as:</div>
+                            <div class="product-price">$1.48</div>
+                            <div class="product-alert">
+                                <span>!</span>
+                            </div>
+                            <div class="product-title">HIGH POLISH AND GOLD PVD PLATING ASTM F-136 TITANIUM 18G/...</div>
+                            <div class="product-details">PVD Plating ASTM F-136 titanium 20g/0.8mm, 18g/1mm, 16g/1.2mm, 14g/1.6mm, 12g/2mm, 10g/2.5mm, and 8g/3mm hinged segment hoop</div>
+                        </a>
+                        
+                        <!-- Product 2 -->
+                        <a href="#" class="product-card">
+                            <img src="https://dummyimage.com/400x400/f8f8f8/333333.png&text=Horseshoe+Ring" alt="Jewelry" class="product-image">
+                            <div class="product-sku">UCB20B3</div>
+                            <div class="product-price-label">As low as:</div>
+                            <div class="product-price">$1.48</div>
+                            <div class="product-alert">
+                                <span>!</span>
+                            </div>
+                            <div class="product-title">HIGH POLISH AND GOLD PVD PLATING ASTM F-136 TITANIUM 20G/...</div>
+                            <div class="product-details">PVD Plating ASTM F-136 titanium 20g/0.8mm, 18g/1mm, 16g/1.2mm, 14g/1.6mm, 12g/2mm, 10g/2.5mm, and 8g/3mm hinged segment hoop</div>
+                        </a>
+                        
+                        <!-- Product 3 -->
+                        <a href="#" class="product-card">
+                            <img src="https://dummyimage.com/400x400/f8f8f8/333333.png&text=Nose+Stud" alt="Jewelry" class="product-image">
+                            <div class="product-sku">DGYS29</div>
+                            <div class="product-price-label">As low as:</div>
+                            <div class="product-price">$17.57 / pc - $210.78</div>
+                            <div class="product-alert">
+                                <span>!</span>
+                            </div>
+                            <div class="product-title">14 KARAT YELLOW GOLD 22G/0.6MM BEND IT TO FIT NOSE STUDS ...</div>
+                            <div class="product-details">Size: 1.5mm to 2.5mm and 3mm</div>
+                        </a>
+
+                        <!-- Product 4 -->
+                        <a href="#" class="product-card">
+                            <img src="https://dummyimage.com/400x400/f8f8f8/333333.png&text=Nose+Hoop" alt="Jewelry" class="product-image">
+                            <div class="product-sku">DG14NH4</div>
+                            <div class="product-price-label">As low as:</div>
+                            <div class="product-price">$37.15 / pc - $334.33</div>
+                            <div class="product-alert">
+                                <span>!</span>
+                            </div>
+                            <div class="product-title">14 KARAT YELLOW GOLD 22G/0.6MM NOSE RING HOOPS WITH A 1.5...</div>
+                            <div class="product-details">Length: 5/16" with 1.5mm Top to 3/8" with 2mm Top</div>
+                        </a>
+
+                        <!-- Product 5 -->
+                        <a href="#" class="product-card">
+                            <img src="https://dummyimage.com/400x400/f8f8f8/333333.png&text=Nose+Hoop" alt="Jewelry" class="product-image">
+                            <div class="product-sku">DG14NH6</div>
+                            <div class="product-price-label">As low as:</div>
+                            <div class="product-price">$55.22 / pc - $496.96</div>
+                            <div class="product-alert">
+                                <span>!</span>
+                            </div>
+                            <div class="product-title">14 KARAT YELLOW GOLD 22G/0.6MM NOSE RING HOOPS WITH A 1.5...</div>
+                            <div class="product-details">Outer Diameter: 5/16" to 3/8"</div>
+                        </a>
+
+                        <!-- Product 6 -->
+                        <a href="#" class="product-card">
+                            <img src="https://dummyimage.com/400x400/f8f8f8/333333.png&text=L-Shaped+Nose+Stud" alt="Jewelry" class="product-image">
+                            <div class="product-sku">SXFR16</div>
+                            <div class="product-price-label">As low as:</div>
+                            <div class="product-price">$1.21 / pc - $19.30</div>
+                            <div class="product-alert">
+                                <span>!</span>
+                            </div>
+                            <div class="product-title">STERLING SILVER 22G/0.6MM L-SHAPED NOSE STUDS WITH A 3MM...</div>
+                            <div class="product-details"></div>
+                        </a>
+                        
+                        <!-- Product 7 -->
+                        <a href="#" class="product-card">
+                            <img src="https://dummyimage.com/400x400/f8f8f8/333333.png&text=Hoop+Earring" alt="Jewelry" class="product-image">
+                            <div class="product-sku">PHOZD</div>
+                            <div class="product-price-label">As low as:</div>
+                            <div class="product-price">$1.61</div>
+                            <div class="product-alert">
+                                <span>!</span>
+                            </div>
+                            <div class="product-title">STERLING SILVER 16G/1.2MM HOOP EARRING WITH 5*3MM...</div>
+                            <div class="product-details">Outer Diameter: 5/16" to 9/16"</div>
+                        </a>
+
+                        <!-- Product 8 -->
+                        <a href="#" class="product-card">
+                            <img src="https://dummyimage.com/400x400/f8f8f8/333333.png&text=Labret+Stud" alt="Jewelry" class="product-image">
+                            <div class="product-sku">TLBIO</div>
+                            <div class="product-price-label">As low as:</div>
+                            <div class="product-price">$1.30</div>
+                            <div class="product-alert">
+                                <span>!</span>
+                            </div>
+                            <div class="product-title">16G/1.2MM WITH 3MM TO 5MM FLAT TOP, SURGICAL STEEL INTERN...</div>
+                            <div class="product-details">Length: 5/32" with 3mm Top to 3/8" with 3mm Top</div>
+                        </a>
+
+                        <!-- Product 9 -->
+                        <a href="#" class="product-card">
+                            <img src="https://dummyimage.com/400x400/f8f8f8/333333.png&text=Gold+Labret" alt="Jewelry" class="product-image">
+                            <div class="product-sku">GILBO</div>
+                            <div class="product-price-label">As low as:</div>
+                            <div class="product-price">$27.09</div>
+                            <div class="product-alert">
+                                <span>!</span>
+                            </div>
+                            <div class="product-title">10 KARAT YELLOW GOLD LABRET WITH THREADLESS PUSH IN TOP W...</div>
+                            <div class="product-details">Length: 1/4" with 1.5mm Top to 3/8" with 4mm Top</div>
+                        </a>
+
+                        <!-- Product 10 -->
+                        <a href="#" class="product-card">
+                            <img src="https://dummyimage.com/400x400/f8f8f8/333333.png&text=PTFE+Labret" alt="Jewelry" class="product-image">
+                            <div class="product-sku">BILOG</div>
+                            <div class="product-price-label">As low as:</div>
+                            <div class="product-price">$1.35</div>
+                            <div class="product-alert">
+                                <span>!</span>
+                            </div>
+                            <div class="product-title">CLEAR FLEXI PTFE LABRET, 1.2MM (16G) WITH AN 18KT GOLD...</div>
+                            <div class="product-details">Length: 1/4" with 1.5mm Top to 3/8" with 3mm Top</div>
+                        </a>
+
+                        <!-- Product 11 -->
+                        <a href="#" class="product-card">
+                            <img src="https://dummyimage.com/400x400/f8f8f8/333333.png&text=Opal+Labret" alt="Jewelry" class="product-image">
+                            <div class="product-sku">TLBOP4S</div>
+                            <div class="product-price-label">As low as:</div>
+                            <div class="product-price">$2.89</div>
+                            <div class="product-alert">
+                                <span>!</span>
+                            </div>
+                            <div class="product-title">16G/1.2MM WITH 4MM SYNTHETIC OPAL BALL, SURGICAL STEEL...</div>
+                            <div class="product-details">Length: 5/32" to 1/2"</div>
+                        </a>
+
+                        <!-- Product 12 -->
+                        <a href="#" class="product-card">
+                            <img src="https://dummyimage.com/400x400/f8f8f8/333333.png&text=Hinged+Hoop" alt="Jewelry" class="product-image">
+                            <div class="product-sku">SGSH53</div>
+                            <div class="product-price-label">As low as:</div>
+                            <div class="product-price">$4.93</div>
+                            <div class="product-alert">
+                                <span>!</span><span>$</span>
+                            </div>
+                            <div class="product-title">SURGICAL STEEL 16G/1.2MM HINGED SEGMENT HOOP WITH FIVE 1....</div>
+                            <div class="product-details">Length: 5/16" to 3/8"</div>
+                        </a>
+                        
+                        <!-- Product 13 -->
+                        <a href="#" class="product-card">
+                            <img src="https://dummyimage.com/400x400/f8f8f8/333333.png&text=Horseshoe+Ring" alt="Jewelry" class="product-image">
+                            <div class="product-sku">UCB18CN</div>
+                            <div class="product-price-label">As low as:</div>
+                            <div class="product-price">$1.48</div>
+                            <div class="product-alert">
+                                <span>!</span>
+                            </div>
+                            <div class="product-title">HIGH POLISH AND GOLD PVD PLATING ASTM F-136 TITANIUM 18G/...</div>
+                            <div class="product-details">Length: 1/4" to 3/8" with 4mm Top</div>
+                        </a>
+                        
+                        <!-- Product 14 -->
+                        <a href="#" class="product-card">
+                            <img src="https://dummyimage.com/400x400/f8f8f8/333333.png&text=Horseshoe+Ring" alt="Jewelry" class="product-image">
+                            <div class="product-sku">UCB20B3</div>
+                            <div class="product-price-label">As low as:</div>
+                            <div class="product-price">$1.48</div>
+                            <div class="product-alert">
+                                <span>!</span>
+                            </div>
+                            <div class="product-title">HIGH POLISH AND GOLD PVD PLATING ASTM F-136 TITANIUM 20G/...</div>
+                            <div class="product-details">Length: 1/4" to 3/8"</div>
+                        </a>
+                        
+                        <!-- Product 15 -->
+                        <a href="#" class="product-card">
+                            <img src="https://dummyimage.com/400x400/f8f8f8/333333.png&text=Nose+Stud" alt="Jewelry" class="product-image">
+                            <div class="product-sku">DGYS29</div>
+                            <div class="product-price-label">As low as:</div>
+                            <div class="product-price">$17.57 / pc - $210.78</div>
+                            <div class="product-alert">
+                                <span>!</span>
+                            </div>
+                            <div class="product-title">14 KARAT YELLOW GOLD 22G/0.6MM BEND IT TO FIT NOSE STUDS ...</div>
+                            <div class="product-details">Size: 1.5mm to 2.5mm and 3mm</div>
+                        </a>
+
+                        <!-- Product 16 -->
+                        <a href="#" class="product-card">
+                            <img src="https://dummyimage.com/400x400/f8f8f8/333333.png&text=Nose+Hoop" alt="Jewelry" class="product-image">
+                            <div class="product-sku">DG14NH4</div>
+                            <div class="product-price-label">As low as:</div>
+                            <div class="product-price">$37.15 / pc - $334.33</div>
+                            <div class="product-alert">
+                                <span>!</span>
+                            </div>
+                            <div class="product-title">14 KARAT YELLOW GOLD 22G/0.6MM NOSE RING HOOPS WITH A 1.5...</div>
+                            <div class="product-details">Length: 5/16" with 1.5mm Top to 3/8" with 2mm Top</div>
+                        </a>
+
+                        <!-- Product 17 -->
+                        <a href="#" class="product-card">
+                            <img src="https://dummyimage.com/400x400/f8f8f8/333333.png&text=Nose+Hoop" alt="Jewelry" class="product-image">
+                            <div class="product-sku">DG14NH6</div>
+                            <div class="product-price-label">As low as:</div>
+                            <div class="product-price">$55.22 / pc - $496.96</div>
+                            <div class="product-alert">
+                                <span>!</span>
+                            </div>
+                            <div class="product-title">14 KARAT YELLOW GOLD 22G/0.6MM NOSE RING HOOPS WITH A 1.5...</div>
+                            <div class="product-details">Outer Diameter: 5/16" to 3/8"</div>
+                        </a>
+
+                        <!-- Product 18 -->
+                        <a href="#" class="product-card">
+                            <img src="https://dummyimage.com/400x400/f8f8f8/333333.png&text=L-Shaped+Nose+Stud" alt="Jewelry" class="product-image">
+                            <div class="product-sku">SXFR16</div>
+                            <div class="product-price-label">As low as:</div>
+                            <div class="product-price">$1.21 / pc - $19.30</div>
+                            <div class="product-alert">
+                                <span>!</span>
+                            </div>
+                            <div class="product-title">STERLING SILVER 22G/0.6MM L-SHAPED NOSE STUDS WITH A 3MM...</div>
+                            <div class="product-details"></div>
+                        </a>
+                        
+                        <!-- Product 19 -->
+                        <a href="#" class="product-card">
+                            <img src="https://dummyimage.com/400x400/f8f8f8/333333.png&text=Hoop+Earring" alt="Jewelry" class="product-image">
+                            <div class="product-sku">PHOZD</div>
+                            <div class="product-price-label">As low as:</div>
+                            <div class="product-price">$1.61</div>
+                            <div class="product-alert">
+                                <span>!</span>
+                            </div>
+                            <div class="product-title">STERLING SILVER 16G/1.2MM HOOP EARRING WITH 5*3MM...</div>
+                            <div class="product-details">Outer Diameter: 5/16" to 9/16"</div>
+                        </a>
+
+                        <!-- Product 20 -->
+                        <a href="#" class="product-card">
+                            <img src="https://dummyimage.com/400x400/f8f8f8/333333.png&text=Labret+Stud" alt="Jewelry" class="product-image">
+                            <div class="product-sku">TLBIO</div>
+                            <div class="product-price-label">As low as:</div>
+                            <div class="product-price">$1.30</div>
+                            <div class="product-alert">
+                                <span>!</span>
+                            </div>
+                            <div class="product-title">16G/1.2MM WITH 3MM TO 5MM FLAT TOP, SURGICAL STEEL INTERN...</div>
+                            <div class="product-details">Length: 5/32" with 3mm Top to 3/8" with 3mm Top</div>
+                        </a>
+
+                        <!-- Product 21 -->
+                        <a href="#" class="product-card">
+                            <img src="https://dummyimage.com/400x400/f8f8f8/333333.png&text=Gold+Labret" alt="Jewelry" class="product-image">
+                            <div class="product-sku">GILBO</div>
+                            <div class="product-price-label">As low as:</div>
+                            <div class="product-price">$27.09</div>
+                            <div class="product-alert">
+                                <span>!</span>
+                            </div>
+                            <div class="product-title">10 KARAT YELLOW GOLD LABRET WITH THREADLESS PUSH IN TOP W...</div>
+                            <div class="product-details">Length: 1/4" with 1.5mm Top to 3/8" with 4mm Top</div>
+                        </a>
+
+                        <!-- Product 22 -->
+                        <a href="#" class="product-card">
+                            <img src="https://dummyimage.com/400x400/f8f8f8/333333.png&text=PTFE+Labret" alt="Jewelry" class="product-image">
+                            <div class="product-sku">BILOG</div>
+                            <div class="product-price-label">As low as:</div>
+                            <div class="product-price">$1.35</div>
+                            <div class="product-alert">
+                                <span>!</span>
+                            </div>
+                            <div class="product-title">CLEAR FLEXI PTFE LABRET, 1.2MM (16G) WITH AN 18KT GOLD...</div>
+                            <div class="product-details">Length: 1/4" with 1.5mm Top to 3/8" with 3mm Top</div>
+                        </a>
+
+                        <!-- Product 23 -->
+                        <a href="#" class="product-card">
+                            <img src="https://dummyimage.com/400x400/f8f8f8/333333.png&text=Opal+Labret" alt="Jewelry" class="product-image">
+                            <div class="product-sku">TLBOP4S</div>
+                            <div class="product-price-label">As low as:</div>
+                            <div class="product-price">$2.89</div>
+                            <div class="product-alert">
+                                <span>!</span>
+                            </div>
+                            <div class="product-title">16G/1.2MM WITH 4MM SYNTHETIC OPAL BALL, SURGICAL STEEL...</div>
+                            <div class="product-details">Length: 5/32" to 1/2"</div>
+                        </a>
+
+                        <!-- Product 24 -->
+                        <a href="#" class="product-card">
+                            <img src="https://dummyimage.com/400x400/f8f8f8/333333.png&text=Hinged+Hoop" alt="Jewelry" class="product-image">
+                            <div class="product-sku">SGSH53</div>
+                            <div class="product-price-label">As low as:</div>
+                            <div class="product-price">$4.93</div>
+                            <div class="product-alert">
+                                <span>!</span><span>$</span>
+                            </div>
+                            <div class="product-title">SURGICAL STEEL 16G/1.2MM HINGED SEGMENT HOOP WITH FIVE 1....</div>
+                            <div class="product-details">Length: 5/16" to 3/8"</div>
+                        </a>
+                    </div>
+                </section>
+
+                <div class="spacer-180"></div>
+
+                <section class="feature-rows-section">
+                    <!-- Row 1 -->
+                    <div class="feature-row">
+                        <div class="feature-content">
+                            <h2>Why Pre-Sterilized Jewelry Matters</h2>
+                            <div class="intro-text">
+                                Professional piercing studios operate on precision and efficiency.<br>
+                                Pre-sterilized jewelry helps:
+                            </div>
+                            <div class="feature-divider" style="max-width: 380px;"></div>
+                            <ul class="feature-list">
+                                <li>Reduce preparation time between clients</li>
+                                <li>Maintain consistent hygiene standards</li>
+                                <li>Avoid in-house sterilization delays</li>
+                                <li>Minimize contamination risks</li>
+                                <li>Support compliance with strict US health regulations</li>
+                                <li>Reduce liability exposure in regulated states</li>
+                            </ul>
+                        </div>
+                        <div class="feature-image">
+                            <!-- Dummy placeholder for Sterilization machine -->
+                            <img src="./Why Pre-Sterilized Jewelry Matters image.jpg" alt="Sterilization Machine">
+                        </div>
+                    </div>
+
+                    <!-- Row 2 -->
+                    <div class="feature-row reverse">
+                        <div class="feature-content">
+                            <h2>Built for Professional Accounts</h2>
+                            <div class="intro-text">
+                                International Silver operates exclusively as a B2B supplier.<br>
+                                We serve licensed piercing studios, medical aesthetic practices,<br>
+                                and professional retailers across the US and globally.
+                            </div>
+                            <div class="feature-divider"></div>
+                            
+                            <div class="feature-list-flex" style="display: flex; gap: 30px;">
+                                <ul class="feature-list" style="flex: 1;">
+                                    <li>Low minimum order of $99</li>
+                                    <li>20% discount on first order</li>
+                                    <li>Up to 30% discount on volume</li>
+                                    <li>7-Day Satisfaction Guarantee</li>
+                                </ul>
+                                <ul class="feature-list" style="flex: 1;">
+                                    <li>Free shipping over $150 within<br>48 US states</li>
+                                    <li>Secure payment via PayPal &<br>credit card</li>
+                                </ul>
+                            </div>
+                        </div>
+                        <div class="feature-image">
+                            <!-- Dummy placeholder for Business handshake -->
+                            <img src="./Built for Professional Accounts image.jpg" alt="B2B Handshake">
+                        </div>
+                    </div>
+                </section>
+
+                <div class="spacer-180"></div>
+
+                <section class="cta-section">
+                    <h2>Restock Faster. Pierce Smarter.</h2>
+                    <div class="cta-subtitle">Streamline your workflow with clinical-grade products trusted by US piercers for over two decades.</div>
+                    <a href="#" class="cta-btn">Start Your Sterilized Wholesale Order</a>
+                </section>
+
+                <section class="testimonials-section">
+                    <h2>What Professional Piercers Say</h2>
+                    <div class="testimonials-grid">
+                        <div class="testimonial-card">
+                            <div class="testimonial-author">Carrie G. | Piercing Studio | United States</div>
+                            <div class="testimonial-stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+                            <div class="testimonial-text">Love this company ! They always answer in a timely manner! And orders are always shipped quickly! Thank you guys for being so awesome</div>
+                        </div>
+
+                        <div class="testimonial-card">
+                            <div class="testimonial-author">Daniel M. | Wholesale | United States</div>
+                            <div class="testimonial-stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+                            <div class="testimonial-text">Everything on time, best piercing supplies</div>
+                        </div>
+
+                        <div class="testimonial-card">
+                            <div class="testimonial-author">Gabrielle D. | General | Australia</div>
+                            <div class="testimonial-stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+                            <div class="testimonial-text">Great service! No notes Less detailed category selection when looking for jewelry types</div>
+                        </div>
+                    </div>
+                </section>
+
+                <div class="spacer-120"></div>
+
+            </div>
+        </main>
+    </div>
+
+    <!-- ========================================== -->
+    <!-- MAGENTO .PHTML LOOP SIMULATION SCRIPT      -->
+    <!-- ========================================== -->
+    <script>
+        document.addEventListener("DOMContentLoaded", () => {
+            const grid = document.querySelector('.product-grid');
+            if (!grid) return;
+            
+            // 1. Grab the existing hardcoded products to simulate a "Magento Database Collection"
+            const cards = Array.from(grid.querySelectorAll('.product-card'));
+            const productCollection = cards.map(card => {
+                return {
+                    url: card.getAttribute('href') || '#',
+                    imgSrc: card.querySelector('.product-image').getAttribute('src'),
+                    imgAlt: card.querySelector('.product-image').getAttribute('alt'),
+                    sku: card.querySelector('.product-sku').innerText,
+                    priceLabel: card.querySelector('.product-price-label') ? card.querySelector('.product-price-label').innerText : '',
+                    price: card.querySelector('.product-price').innerText,
+                    alerts: Array.from(card.querySelectorAll('.product-alert span')).map(s => s.innerHTML),
+                    title: card.querySelector('.product-title').innerText,
+                    details: card.querySelector('.product-details').innerText
+                };
+            });
+
+            // 2. Clear the hardcoded grid completely
+            grid.innerHTML = '';
+
+            // 3. THE LOOP (Simulating your future .phtml Magento loop)
+            // In Magento, this JS forEach will just be a PHP loop: <?php foreach($productCollection as $_product): ?>
+            
+            productCollection.forEach(product => {
+                // Build the alert spans
+                const alertSpans = product.alerts.map(icon => `<span>${icon}</span>`).join('');
+                
+                // Dynamically build the product card HTML using variables
+                // In Magento, variables like ${product.sku} become <?php echo $_product->getSku(); ?>
+                const cardHTML = `
+                    <a href="${product.url}" class="product-card">
+                        <img src="${product.imgSrc}" alt="${product.imgAlt}" class="product-image">
+                        <div class="product-sku">${product.sku}</div>
+                        ${product.priceLabel ? `<div class="product-price-label">${product.priceLabel}</div>` : ''}
+                        <div class="product-price">${product.price}</div>
+                        <div class="product-alert">
+                            ${alertSpans}
+                        </div>
+                        <div class="product-title">${product.title}</div>
+                        <div class="product-details">${product.details}</div>
+                    </a>
+                `;
+                
+                // Inject the generated HTML into the grid
+                grid.insertAdjacentHTML('beforeend', cardHTML);
+            });
+
+            console.log("Magento Loop Simulated! Dynamically rendered " + productCollection.length + " products using a template loop.");
+        });
+    </script>
+</body>
+
+</html>
