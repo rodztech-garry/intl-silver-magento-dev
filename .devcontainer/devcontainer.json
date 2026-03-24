@@ -1,0 +1,24 @@
+{
+    "name": "Magento 2 Docker Environment",
+    "image": "mcr.microsoft.com/devcontainers/base:ubuntu",
+    "features": {
+        "ghcr.io/devcontainers/features/docker-in-docker:2": {
+            "version": "latest",
+            "enableNonRootDocker": "true"
+        }
+    },
+    "forwardPorts": [80, 443, 3306, 9200],
+    "portsAttributes": {
+        "80": { "label": "Magento HTTP" },
+        "443": { "label": "Magento HTTPS" },
+        "3306": { "label": "MySQL" },
+        "9200": { "label": "Elasticsearch" }
+    },
+    "postCreateCommand": "sudo apt-get update && sudo apt-get install -y curl git",
+    "remoteUser": "vscode",
+    "hostRequirements": {
+        "cpus": 4,
+        "memory": "16gb",
+        "storage": "32gb"
+    }
+}

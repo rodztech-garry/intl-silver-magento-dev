@@ -10,20 +10,16 @@
         rel="stylesheet">
 
     <style>
-        /* --- RESET & BASE STYLES --- */
-        :root {
-            --primary-serif: 'Playfair Display', serif;
-            --primary-sans: 'Open Sans', sans-serif;
-            --text-color: #333;
-            --accent-orange: #E9C48C;
-        }
-
+        /* ========================================================================= */
+        /* LOCAL SIMULATION STYLES ONLY                                       */
+        /* DO NOT COPY THESE CLASSES TO MAGENTO! THEY WILL BREAK YOUR LIVE SITE      */
+        /* ========================================================================= */
         body {
             margin: 0;
             padding: 0;
-            font-family: var(--primary-sans);
+            font-family: 'Open Sans', sans-serif;
             background-color: #fff;
-            color: var(--text-color);
+            color: #333;
             line-height: 1.6;
         }
 
@@ -55,6 +51,36 @@
         .column.main {
             flex: 1;
             min-width: 0;
+        }
+
+        @media screen and (max-width: 1024px) {
+            .columns {
+                flex-direction: column;
+            }
+
+            .sidebar-main {
+                display: none;
+            }
+        }
+
+        /* ========================================================================= */
+        /* START COPYING TO MAGENTO BELOW                                            */
+        /* These are the specific, namespaced styles for your landing page           */
+        /* ========================================================================= */
+
+        /* --- RESET & BASE STYLES --- */
+        :root {
+            --primary-serif: 'Playfair Display', serif;
+            --primary-sans: 'Open Sans', sans-serif;
+            --text-color: #333;
+            --accent-orange: #E9C48C;
+        }
+
+        /* Wrap your landing page CMS block in this class if you want global font rules */
+        .intl-silver-landing {
+            font-family: var(--primary-sans);
+            color: var(--text-color);
+            line-height: 1.6;
         }
 
         /* --- HERO SECTION --- */
@@ -527,14 +553,6 @@
         }
 
         @media screen and (max-width: 1024px) {
-            .columns {
-                flex-direction: column;
-            }
-
-            .sidebar-main {
-                display: none;
-            }
-
             .why-section {
                 flex-direction: column;
                 text-align: center;
@@ -617,550 +635,577 @@
 
             <div class="column main">
 
-                <section class="hero-banner">
-                    <img src="./hero_image.png" alt="Sterilized Body Jewelry">
-                </section>
+                <!-- ========================================================================================== -->
+                <!-- COPY HTML FROM HERE DOWN INTO YOUR MAGENTO CMS BLOCK                                       -->
+                <!-- Everything is wrapped in intl-silver-landing to protect font families and global rules     -->
+                <!-- ========================================================================================== -->
+                <div class="intl-silver-landing">
 
-                <div class="spacer-120"></div>
+                    <section class="hero-banner">
+                        <img src="./hero_image.png" alt="Sterilized Body Jewelry">
+                    </section>
 
-                <section class="why-section">
-                    <div class="why-content">
-                        <h2>Why US Studios Choose<br>International Silver</h2>
-                        <p>For over 28 years, International Silver has supplied professional piercers across the United
-                            States with reliable, consistent, wholesale body jewelry. Our sterilized line is designed
-                            for studios that require efficiency, safety, and strict quality standards.</p>
-                        <a href="#" class="btn-black">Create Wholesaler Account</a>
-                    </div>
-                    <div class="why-image">
-                        <img src="./jewelry_image.png" alt="Jewelry Display">
-                    </div>
-                </section>
+                    <div class="spacer-120"></div>
 
-                <section class="icon-grid">
-                    <div class="icon-item">
-                        <img src="./EO-Gas Medical Sterilization.png" alt="EO-Gas Medical Sterilization">
-                        <div class="icon-text">
-                            <h4>EO-Gas Medical Sterilization</h4>
-                            <p>Sterilized at a specialized medical facility using certified EO-Gas procedures. Each
-                                piece is individually packaged and sealed.</p>
+                    <section class="why-section">
+                        <div class="why-content">
+                            <h2>Why US Studios Choose<br>International Silver</h2>
+                            <p>For over 28 years, International Silver has supplied professional piercers across the
+                                United
+                                States with reliable, consistent, wholesale body jewelry. Our sterilized line is
+                                designed
+                                for studios that require efficiency, safety, and strict quality standards.</p>
+                            <a href="#" class="btn-black">Create Wholesaler Account</a>
                         </div>
-                    </div>
-                    <div class="icon-item">
-                        <img src="./Implant-Grade Materials.png" alt="Implant-Grade Materials">
-                        <div class="icon-text">
-                            <h4>Implant-Grade Materials</h4>
-                            <p>Core lines available in G23 Titanium ASTM F-136 and 316L Surgical Steel, tested to meet
-                                American safety standards.</p>
+                        <div class="why-image">
+                            <img src="./jewelry_image.png" alt="Jewelry Display">
                         </div>
-                    </div>
-                    <div class="icon-item">
-                        <img src="./Dedicated US Sales Support.png" alt="Dedicated US Sales Support">
-                        <div class="icon-text">
-                            <h4>Dedicated US Sales Support</h4>
-                            <p>Our Manhattan-based team provides expert guidance on products, sizing, trends, and
-                                logistics.</p>
+                    </section>
+
+                    <section class="icon-grid">
+                        <div class="icon-item">
+                            <img src="./EO-Gas Medical Sterilization.png" alt="EO-Gas Medical Sterilization">
+                            <div class="icon-text">
+                                <h4>EO-Gas Medical Sterilization</h4>
+                                <p>Sterilized at a specialized medical facility using certified EO-Gas procedures. Each
+                                    piece is individually packaged and sealed.</p>
+                            </div>
                         </div>
-                    </div>
-                    <div class="icon-item">
-                        <img src="./Ready-To-Ship Inventory.png" alt="Ready-To-Ship Inventory">
-                        <div class="icon-text">
-                            <h4>Ready-To-Ship Inventory</h4>
-                            <p>Over 10,000 styles in stock. Reliable restocking with consistent core lines that remain
-                                available long term.</p>
+                        <div class="icon-item">
+                            <img src="./Implant-Grade Materials.png" alt="Implant-Grade Materials">
+                            <div class="icon-text">
+                                <h4>Implant-Grade Materials</h4>
+                                <p>Core lines available in G23 Titanium ASTM F-136 and 316L Surgical Steel, tested to
+                                    meet
+                                    American safety standards.</p>
+                            </div>
                         </div>
-                    </div>
-                    <div class="icon-item">
-                        <img src="./Strict 10-Person QC Team.png" alt="Strict 10-Person QC Team">
-                        <div class="icon-text">
-                            <h4>Strict 10-Person QC Team</h4>
-                            <p>Every item is double-checked for polish quality, threading precision, stone security, and
-                                finish integrity before shipping.</p>
+                        <div class="icon-item">
+                            <img src="./Dedicated US Sales Support.png" alt="Dedicated US Sales Support">
+                            <div class="icon-text">
+                                <h4>Dedicated US Sales Support</h4>
+                                <p>Our Manhattan-based team provides expert guidance on products, sizing, trends, and
+                                    logistics.</p>
+                            </div>
                         </div>
-                    </div>
-                    <div class="icon-item">
-                        <img src="./Immediate Replacement If Lost.png" alt="Immediate Replacement If Lost">
-                        <div class="icon-text">
-                            <h4>Immediate Replacement If Lost</h4>
-                            <p>If a parcel is lost in transit, we reship immediately at no extra cost.</p>
+                        <div class="icon-item">
+                            <img src="./Ready-To-Ship Inventory.png" alt="Ready-To-Ship Inventory">
+                            <div class="icon-text">
+                                <h4>Ready-To-Ship Inventory</h4>
+                                <p>Over 10,000 styles in stock. Reliable restocking with consistent core lines that
+                                    remain
+                                    available long term.</p>
+                            </div>
                         </div>
-                    </div>
-                </section>
-
-                <div class="spacer-120"></div>
-
-                <section class="sterilized-intro">
-                    <h2>Sterilized Wholesale Body Jewelry – Ready to Ship</h2>
-                    <div class="subtitle">Individually sealed • Clinical-grade sterilization • Professional use only
-                    </div>
-
-                    <div class="collection-includes">Our sterilized collection includes:</div>
-
-                    <div class="bullet-grid">
-                        <div class="bullet-item">Certified G23 titanium ASTM F-136</div>
-                        <div class="bullet-item">Mirror-polished 316l surgical steel</div>
-                        <div class="bullet-item">Labrets – threaded & push-fit</div>
-                        <div class="bullet-item">Hoops and horseshoes</div>
-                        <div class="bullet-item">Straight, curved & industrial barbells</div>
-                        <div class="bullet-item">Multiple gauges, lengths, and color options</div>
-                    </div>
-                </section>
-
-                <section class="inventory-note">
-                    <p>All products are packed by size and color to simplify<br>inventory management and retail display
-                        setup.</p>
-                </section>
-
-                <section class="product-section">
-                    <div class="product-grid">
-                        <!-- Product 1 -->
-                        <a href="#" class="product-card">
-                            <img src="https://dummyimage.com/400x400/f8f8f8/333333.png&text=Horseshoe+Ring"
-                                alt="Jewelry" class="product-image">
-                            <div class="product-sku">UCB18CN</div>
-                            <div class="product-price-label">As low as:</div>
-                            <div class="product-price">$1.48</div>
-                            <div class="product-alert">
-                                <span>!</span>
+                        <div class="icon-item">
+                            <img src="./Strict 10-Person QC Team.png" alt="Strict 10-Person QC Team">
+                            <div class="icon-text">
+                                <h4>Strict 10-Person QC Team</h4>
+                                <p>Every item is double-checked for polish quality, threading precision, stone security,
+                                    and
+                                    finish integrity before shipping.</p>
                             </div>
-                            <div class="product-title">HIGH POLISH AND GOLD PVD PLATING ASTM F-136 TITANIUM 18G/...
-                            </div>
-                            <div class="product-details">PVD Plating ASTM F-136 titanium 20g/0.8mm, 18g/1mm, 16g/1.2mm,
-                                14g/1.6mm, 12g/2mm, 10g/2.5mm, and 8g/3mm hinged segment hoop</div>
-                        </a>
-
-                        <!-- Product 2 -->
-                        <a href="#" class="product-card">
-                            <img src="https://dummyimage.com/400x400/f8f8f8/333333.png&text=Horseshoe+Ring"
-                                alt="Jewelry" class="product-image">
-                            <div class="product-sku">UCB20B3</div>
-                            <div class="product-price-label">As low as:</div>
-                            <div class="product-price">$1.48</div>
-                            <div class="product-alert">
-                                <span>!</span>
-                            </div>
-                            <div class="product-title">HIGH POLISH AND GOLD PVD PLATING ASTM F-136 TITANIUM 20G/...
-                            </div>
-                            <div class="product-details">PVD Plating ASTM F-136 titanium 20g/0.8mm, 18g/1mm, 16g/1.2mm,
-                                14g/1.6mm, 12g/2mm, 10g/2.5mm, and 8g/3mm hinged segment hoop</div>
-                        </a>
-
-                        <!-- Product 3 -->
-                        <a href="#" class="product-card">
-                            <img src="https://dummyimage.com/400x400/f8f8f8/333333.png&text=Nose+Stud" alt="Jewelry"
-                                class="product-image">
-                            <div class="product-sku">DGYS29</div>
-                            <div class="product-price-label">As low as:</div>
-                            <div class="product-price">$17.57 / pc - $210.78</div>
-                            <div class="product-alert">
-                                <span>!</span>
-                            </div>
-                            <div class="product-title">14 KARAT YELLOW GOLD 22G/0.6MM BEND IT TO FIT NOSE STUDS ...
-                            </div>
-                            <div class="product-details">Size: 1.5mm to 2.5mm and 3mm</div>
-                        </a>
-
-                        <!-- Product 4 -->
-                        <a href="#" class="product-card">
-                            <img src="https://dummyimage.com/400x400/f8f8f8/333333.png&text=Nose+Hoop" alt="Jewelry"
-                                class="product-image">
-                            <div class="product-sku">DG14NH4</div>
-                            <div class="product-price-label">As low as:</div>
-                            <div class="product-price">$37.15 / pc - $334.33</div>
-                            <div class="product-alert">
-                                <span>!</span>
-                            </div>
-                            <div class="product-title">14 KARAT YELLOW GOLD 22G/0.6MM NOSE RING HOOPS WITH A 1.5...
-                            </div>
-                            <div class="product-details">Length: 5/16" with 1.5mm Top to 3/8" with 2mm Top</div>
-                        </a>
-
-                        <!-- Product 5 -->
-                        <a href="#" class="product-card">
-                            <img src="https://dummyimage.com/400x400/f8f8f8/333333.png&text=Nose+Hoop" alt="Jewelry"
-                                class="product-image">
-                            <div class="product-sku">DG14NH6</div>
-                            <div class="product-price-label">As low as:</div>
-                            <div class="product-price">$55.22 / pc - $496.96</div>
-                            <div class="product-alert">
-                                <span>!</span>
-                            </div>
-                            <div class="product-title">14 KARAT YELLOW GOLD 22G/0.6MM NOSE RING HOOPS WITH A 1.5...
-                            </div>
-                            <div class="product-details">Outer Diameter: 5/16" to 3/8"</div>
-                        </a>
-
-                        <!-- Product 6 -->
-                        <a href="#" class="product-card">
-                            <img src="https://dummyimage.com/400x400/f8f8f8/333333.png&text=L-Shaped+Nose+Stud"
-                                alt="Jewelry" class="product-image">
-                            <div class="product-sku">SXFR16</div>
-                            <div class="product-price-label">As low as:</div>
-                            <div class="product-price">$1.21 / pc - $19.30</div>
-                            <div class="product-alert">
-                                <span>!</span>
-                            </div>
-                            <div class="product-title">STERLING SILVER 22G/0.6MM L-SHAPED NOSE STUDS WITH A 3MM...</div>
-                            <div class="product-details"></div>
-                        </a>
-
-                        <!-- Product 7 -->
-                        <a href="#" class="product-card">
-                            <img src="https://dummyimage.com/400x400/f8f8f8/333333.png&text=Hoop+Earring" alt="Jewelry"
-                                class="product-image">
-                            <div class="product-sku">PHOZD</div>
-                            <div class="product-price-label">As low as:</div>
-                            <div class="product-price">$1.61</div>
-                            <div class="product-alert">
-                                <span>!</span>
-                            </div>
-                            <div class="product-title">STERLING SILVER 16G/1.2MM HOOP EARRING WITH 5*3MM...</div>
-                            <div class="product-details">Outer Diameter: 5/16" to 9/16"</div>
-                        </a>
-
-                        <!-- Product 8 -->
-                        <a href="#" class="product-card">
-                            <img src="https://dummyimage.com/400x400/f8f8f8/333333.png&text=Labret+Stud" alt="Jewelry"
-                                class="product-image">
-                            <div class="product-sku">TLBIO</div>
-                            <div class="product-price-label">As low as:</div>
-                            <div class="product-price">$1.30</div>
-                            <div class="product-alert">
-                                <span>!</span>
-                            </div>
-                            <div class="product-title">16G/1.2MM WITH 3MM TO 5MM FLAT TOP, SURGICAL STEEL INTERN...
-                            </div>
-                            <div class="product-details">Length: 5/32" with 3mm Top to 3/8" with 3mm Top</div>
-                        </a>
-
-                        <!-- Product 9 -->
-                        <a href="#" class="product-card">
-                            <img src="https://dummyimage.com/400x400/f8f8f8/333333.png&text=Gold+Labret" alt="Jewelry"
-                                class="product-image">
-                            <div class="product-sku">GILBO</div>
-                            <div class="product-price-label">As low as:</div>
-                            <div class="product-price">$27.09</div>
-                            <div class="product-alert">
-                                <span>!</span>
-                            </div>
-                            <div class="product-title">10 KARAT YELLOW GOLD LABRET WITH THREADLESS PUSH IN TOP W...
-                            </div>
-                            <div class="product-details">Length: 1/4" with 1.5mm Top to 3/8" with 4mm Top</div>
-                        </a>
-
-                        <!-- Product 10 -->
-                        <a href="#" class="product-card">
-                            <img src="https://dummyimage.com/400x400/f8f8f8/333333.png&text=PTFE+Labret" alt="Jewelry"
-                                class="product-image">
-                            <div class="product-sku">BILOG</div>
-                            <div class="product-price-label">As low as:</div>
-                            <div class="product-price">$1.35</div>
-                            <div class="product-alert">
-                                <span>!</span>
-                            </div>
-                            <div class="product-title">CLEAR FLEXI PTFE LABRET, 1.2MM (16G) WITH AN 18KT GOLD...</div>
-                            <div class="product-details">Length: 1/4" with 1.5mm Top to 3/8" with 3mm Top</div>
-                        </a>
-
-                        <!-- Product 11 -->
-                        <a href="#" class="product-card">
-                            <img src="https://dummyimage.com/400x400/f8f8f8/333333.png&text=Opal+Labret" alt="Jewelry"
-                                class="product-image">
-                            <div class="product-sku">TLBOP4S</div>
-                            <div class="product-price-label">As low as:</div>
-                            <div class="product-price">$2.89</div>
-                            <div class="product-alert">
-                                <span>!</span>
-                            </div>
-                            <div class="product-title">16G/1.2MM WITH 4MM SYNTHETIC OPAL BALL, SURGICAL STEEL...</div>
-                            <div class="product-details">Length: 5/32" to 1/2"</div>
-                        </a>
-
-                        <!-- Product 12 -->
-                        <a href="#" class="product-card">
-                            <img src="https://dummyimage.com/400x400/f8f8f8/333333.png&text=Hinged+Hoop" alt="Jewelry"
-                                class="product-image">
-                            <div class="product-sku">SGSH53</div>
-                            <div class="product-price-label">As low as:</div>
-                            <div class="product-price">$4.93</div>
-                            <div class="product-alert">
-                                <span>!</span><span>$</span>
-                            </div>
-                            <div class="product-title">SURGICAL STEEL 16G/1.2MM HINGED SEGMENT HOOP WITH FIVE 1....
-                            </div>
-                            <div class="product-details">Length: 5/16" to 3/8"</div>
-                        </a>
-
-                        <!-- Product 13 -->
-                        <a href="#" class="product-card">
-                            <img src="https://dummyimage.com/400x400/f8f8f8/333333.png&text=Horseshoe+Ring"
-                                alt="Jewelry" class="product-image">
-                            <div class="product-sku">UCB18CN</div>
-                            <div class="product-price-label">As low as:</div>
-                            <div class="product-price">$1.48</div>
-                            <div class="product-alert">
-                                <span>!</span>
-                            </div>
-                            <div class="product-title">HIGH POLISH AND GOLD PVD PLATING ASTM F-136 TITANIUM 18G/...
-                            </div>
-                            <div class="product-details">Length: 1/4" to 3/8" with 4mm Top</div>
-                        </a>
-
-                        <!-- Product 14 -->
-                        <a href="#" class="product-card">
-                            <img src="https://dummyimage.com/400x400/f8f8f8/333333.png&text=Horseshoe+Ring"
-                                alt="Jewelry" class="product-image">
-                            <div class="product-sku">UCB20B3</div>
-                            <div class="product-price-label">As low as:</div>
-                            <div class="product-price">$1.48</div>
-                            <div class="product-alert">
-                                <span>!</span>
-                            </div>
-                            <div class="product-title">HIGH POLISH AND GOLD PVD PLATING ASTM F-136 TITANIUM 20G/...
-                            </div>
-                            <div class="product-details">Length: 1/4" to 3/8"</div>
-                        </a>
-
-                        <!-- Product 15 -->
-                        <a href="#" class="product-card">
-                            <img src="https://dummyimage.com/400x400/f8f8f8/333333.png&text=Nose+Stud" alt="Jewelry"
-                                class="product-image">
-                            <div class="product-sku">DGYS29</div>
-                            <div class="product-price-label">As low as:</div>
-                            <div class="product-price">$17.57 / pc - $210.78</div>
-                            <div class="product-alert">
-                                <span>!</span>
-                            </div>
-                            <div class="product-title">14 KARAT YELLOW GOLD 22G/0.6MM BEND IT TO FIT NOSE STUDS ...
-                            </div>
-                            <div class="product-details">Size: 1.5mm to 2.5mm and 3mm</div>
-                        </a>
-
-                        <!-- Product 16 -->
-                        <a href="#" class="product-card">
-                            <img src="https://dummyimage.com/400x400/f8f8f8/333333.png&text=Nose+Hoop" alt="Jewelry"
-                                class="product-image">
-                            <div class="product-sku">DG14NH4</div>
-                            <div class="product-price-label">As low as:</div>
-                            <div class="product-price">$37.15 / pc - $334.33</div>
-                            <div class="product-alert">
-                                <span>!</span>
-                            </div>
-                            <div class="product-title">14 KARAT YELLOW GOLD 22G/0.6MM NOSE RING HOOPS WITH A 1.5...
-                            </div>
-                            <div class="product-details">Length: 5/16" with 1.5mm Top to 3/8" with 2mm Top</div>
-                        </a>
-
-                        <!-- Product 17 -->
-                        <a href="#" class="product-card">
-                            <img src="https://dummyimage.com/400x400/f8f8f8/333333.png&text=Nose+Hoop" alt="Jewelry"
-                                class="product-image">
-                            <div class="product-sku">DG14NH6</div>
-                            <div class="product-price-label">As low as:</div>
-                            <div class="product-price">$55.22 / pc - $496.96</div>
-                            <div class="product-alert">
-                                <span>!</span>
-                            </div>
-                            <div class="product-title">14 KARAT YELLOW GOLD 22G/0.6MM NOSE RING HOOPS WITH A 1.5...
-                            </div>
-                            <div class="product-details">Outer Diameter: 5/16" to 3/8"</div>
-                        </a>
-
-                        <!-- Product 18 -->
-                        <a href="#" class="product-card">
-                            <img src="https://dummyimage.com/400x400/f8f8f8/333333.png&text=L-Shaped+Nose+Stud"
-                                alt="Jewelry" class="product-image">
-                            <div class="product-sku">SXFR16</div>
-                            <div class="product-price-label">As low as:</div>
-                            <div class="product-price">$1.21 / pc - $19.30</div>
-                            <div class="product-alert">
-                                <span>!</span>
-                            </div>
-                            <div class="product-title">STERLING SILVER 22G/0.6MM L-SHAPED NOSE STUDS WITH A 3MM...</div>
-                            <div class="product-details"></div>
-                        </a>
-
-                        <!-- Product 19 -->
-                        <a href="#" class="product-card">
-                            <img src="https://dummyimage.com/400x400/f8f8f8/333333.png&text=Hoop+Earring" alt="Jewelry"
-                                class="product-image">
-                            <div class="product-sku">PHOZD</div>
-                            <div class="product-price-label">As low as:</div>
-                            <div class="product-price">$1.61</div>
-                            <div class="product-alert">
-                                <span>!</span>
-                            </div>
-                            <div class="product-title">STERLING SILVER 16G/1.2MM HOOP EARRING WITH 5*3MM...</div>
-                            <div class="product-details">Outer Diameter: 5/16" to 9/16"</div>
-                        </a>
-
-                        <!-- Product 20 -->
-                        <a href="#" class="product-card">
-                            <img src="https://dummyimage.com/400x400/f8f8f8/333333.png&text=Labret+Stud" alt="Jewelry"
-                                class="product-image">
-                            <div class="product-sku">TLBIO</div>
-                            <div class="product-price-label">As low as:</div>
-                            <div class="product-price">$1.30</div>
-                            <div class="product-alert">
-                                <span>!</span>
-                            </div>
-                            <div class="product-title">16G/1.2MM WITH 3MM TO 5MM FLAT TOP, SURGICAL STEEL INTERN...
-                            </div>
-                            <div class="product-details">Length: 5/32" with 3mm Top to 3/8" with 3mm Top</div>
-                        </a>
-
-                        <!-- Product 21 -->
-                        <a href="#" class="product-card">
-                            <img src="https://dummyimage.com/400x400/f8f8f8/333333.png&text=Gold+Labret" alt="Jewelry"
-                                class="product-image">
-                            <div class="product-sku">GILBO</div>
-                            <div class="product-price-label">As low as:</div>
-                            <div class="product-price">$27.09</div>
-                            <div class="product-alert">
-                                <span>!</span>
-                            </div>
-                            <div class="product-title">10 KARAT YELLOW GOLD LABRET WITH THREADLESS PUSH IN TOP W...
-                            </div>
-                            <div class="product-details">Length: 1/4" with 1.5mm Top to 3/8" with 4mm Top</div>
-                        </a>
-
-                        <!-- Product 22 -->
-                        <a href="#" class="product-card">
-                            <img src="https://dummyimage.com/400x400/f8f8f8/333333.png&text=PTFE+Labret" alt="Jewelry"
-                                class="product-image">
-                            <div class="product-sku">BILOG</div>
-                            <div class="product-price-label">As low as:</div>
-                            <div class="product-price">$1.35</div>
-                            <div class="product-alert">
-                                <span>!</span>
-                            </div>
-                            <div class="product-title">CLEAR FLEXI PTFE LABRET, 1.2MM (16G) WITH AN 18KT GOLD...</div>
-                            <div class="product-details">Length: 1/4" with 1.5mm Top to 3/8" with 3mm Top</div>
-                        </a>
-
-                        <!-- Product 23 -->
-                        <a href="#" class="product-card">
-                            <img src="https://dummyimage.com/400x400/f8f8f8/333333.png&text=Opal+Labret" alt="Jewelry"
-                                class="product-image">
-                            <div class="product-sku">TLBOP4S</div>
-                            <div class="product-price-label">As low as:</div>
-                            <div class="product-price">$2.89</div>
-                            <div class="product-alert">
-                                <span>!</span>
-                            </div>
-                            <div class="product-title">16G/1.2MM WITH 4MM SYNTHETIC OPAL BALL, SURGICAL STEEL...</div>
-                            <div class="product-details">Length: 5/32" to 1/2"</div>
-                        </a>
-
-                        <!-- Product 24 -->
-                        <a href="#" class="product-card">
-                            <img src="https://dummyimage.com/400x400/f8f8f8/333333.png&text=Hinged+Hoop" alt="Jewelry"
-                                class="product-image">
-                            <div class="product-sku">SGSH53</div>
-                            <div class="product-price-label">As low as:</div>
-                            <div class="product-price">$4.93</div>
-                            <div class="product-alert">
-                                <span>!</span><span>$</span>
-                            </div>
-                            <div class="product-title">SURGICAL STEEL 16G/1.2MM HINGED SEGMENT HOOP WITH FIVE 1....
-                            </div>
-                            <div class="product-details">Length: 5/16" to 3/8"</div>
-                        </a>
-                    </div>
-                </section>
-
-                <div class="spacer-180"></div>
-
-                <section class="feature-rows-section">
-                    <!-- Row 1 -->
-                    <div class="feature-row">
-                        <div class="feature-content">
-                            <h2>Why Pre-Sterilized Jewelry Matters</h2>
-                            <div class="intro-text">
-                                Professional piercing studios operate on precision and efficiency.<br>
-                                Pre-sterilized jewelry helps:
-                            </div>
-                            <div class="feature-divider" style="max-width: 380px;"></div>
-                            <ul class="feature-list">
-                                <li>Reduce preparation time between clients</li>
-                                <li>Maintain consistent hygiene standards</li>
-                                <li>Avoid in-house sterilization delays</li>
-                                <li>Minimize contamination risks</li>
-                                <li>Support compliance with strict US health regulations</li>
-                                <li>Reduce liability exposure in regulated states</li>
-                            </ul>
                         </div>
-                        <div class="feature-image">
-                            <!-- Dummy placeholder for Sterilization machine -->
-                            <img src="./Why Pre-Sterilized Jewelry Matters image.jpg" alt="Sterilization Machine">
-                        </div>
-                    </div>
-
-                    <!-- Row 2 -->
-                    <div class="feature-row reverse">
-                        <div class="feature-content">
-                            <h2>Built for Professional Accounts</h2>
-                            <div class="intro-text">
-                                International Silver operates exclusively as a B2B supplier.<br>
-                                We serve licensed piercing studios, medical aesthetic practices,<br>
-                                and professional retailers across the US and globally.
+                        <div class="icon-item">
+                            <img src="./Immediate Replacement If Lost.png" alt="Immediate Replacement If Lost">
+                            <div class="icon-text">
+                                <h4>Immediate Replacement If Lost</h4>
+                                <p>If a parcel is lost in transit, we reship immediately at no extra cost.</p>
                             </div>
-                            <div class="feature-divider"></div>
+                        </div>
+                    </section>
 
-                            <div class="feature-list-flex" style="display: flex; gap: 30px;">
-                                <ul class="feature-list" style="flex: 1;">
-                                    <li>Low minimum order of $99</li>
-                                    <li>20% discount on first order</li>
-                                    <li>Up to 30% discount on volume</li>
-                                    <li>7-Day Satisfaction Guarantee</li>
-                                </ul>
-                                <ul class="feature-list" style="flex: 1;">
-                                    <li>Free shipping over $150 within<br>48 US states</li>
-                                    <li>Secure payment via PayPal &<br>credit card</li>
+                    <div class="spacer-120"></div>
+
+                    <section class="sterilized-intro">
+                        <h2>Sterilized Wholesale Body Jewelry – Ready to Ship</h2>
+                        <div class="subtitle">Individually sealed • Clinical-grade sterilization • Professional use only
+                        </div>
+
+                        <div class="collection-includes">Our sterilized collection includes:</div>
+
+                        <div class="bullet-grid">
+                            <div class="bullet-item">Certified G23 titanium ASTM F-136</div>
+                            <div class="bullet-item">Mirror-polished 316l surgical steel</div>
+                            <div class="bullet-item">Labrets – threaded & push-fit</div>
+                            <div class="bullet-item">Hoops and horseshoes</div>
+                            <div class="bullet-item">Straight, curved & industrial barbells</div>
+                            <div class="bullet-item">Multiple gauges, lengths, and color options</div>
+                        </div>
+                    </section>
+
+                    <section class="inventory-note">
+                        <p>All products are packed by size and color to simplify<br>inventory management and retail
+                            display
+                            setup.</p>
+                    </section>
+
+                    <section class="product-section">
+                        <div class="product-grid">
+                            <!-- Product 1 -->
+                            <a href="#" class="product-card">
+                                <img src="https://dummyimage.com/400x400/f8f8f8/333333.png&text=Horseshoe+Ring"
+                                    alt="Jewelry" class="product-image">
+                                <div class="product-sku">UCB18CN</div>
+                                <div class="product-price-label">As low as:</div>
+                                <div class="product-price">$1.48</div>
+                                <div class="product-alert">
+                                    <span>!</span>
+                                </div>
+                                <div class="product-title">HIGH POLISH AND GOLD PVD PLATING ASTM F-136 TITANIUM 18G/...
+                                </div>
+                                <div class="product-details">PVD Plating ASTM F-136 titanium 20g/0.8mm, 18g/1mm,
+                                    16g/1.2mm,
+                                    14g/1.6mm, 12g/2mm, 10g/2.5mm, and 8g/3mm hinged segment hoop</div>
+                            </a>
+
+                            <!-- Product 2 -->
+                            <a href="#" class="product-card">
+                                <img src="https://dummyimage.com/400x400/f8f8f8/333333.png&text=Horseshoe+Ring"
+                                    alt="Jewelry" class="product-image">
+                                <div class="product-sku">UCB20B3</div>
+                                <div class="product-price-label">As low as:</div>
+                                <div class="product-price">$1.48</div>
+                                <div class="product-alert">
+                                    <span>!</span>
+                                </div>
+                                <div class="product-title">HIGH POLISH AND GOLD PVD PLATING ASTM F-136 TITANIUM 20G/...
+                                </div>
+                                <div class="product-details">PVD Plating ASTM F-136 titanium 20g/0.8mm, 18g/1mm,
+                                    16g/1.2mm,
+                                    14g/1.6mm, 12g/2mm, 10g/2.5mm, and 8g/3mm hinged segment hoop</div>
+                            </a>
+
+                            <!-- Product 3 -->
+                            <a href="#" class="product-card">
+                                <img src="https://dummyimage.com/400x400/f8f8f8/333333.png&text=Nose+Stud" alt="Jewelry"
+                                    class="product-image">
+                                <div class="product-sku">DGYS29</div>
+                                <div class="product-price-label">As low as:</div>
+                                <div class="product-price">$17.57 / pc - $210.78</div>
+                                <div class="product-alert">
+                                    <span>!</span>
+                                </div>
+                                <div class="product-title">14 KARAT YELLOW GOLD 22G/0.6MM BEND IT TO FIT NOSE STUDS ...
+                                </div>
+                                <div class="product-details">Size: 1.5mm to 2.5mm and 3mm</div>
+                            </a>
+
+                            <!-- Product 4 -->
+                            <a href="#" class="product-card">
+                                <img src="https://dummyimage.com/400x400/f8f8f8/333333.png&text=Nose+Hoop" alt="Jewelry"
+                                    class="product-image">
+                                <div class="product-sku">DG14NH4</div>
+                                <div class="product-price-label">As low as:</div>
+                                <div class="product-price">$37.15 / pc - $334.33</div>
+                                <div class="product-alert">
+                                    <span>!</span>
+                                </div>
+                                <div class="product-title">14 KARAT YELLOW GOLD 22G/0.6MM NOSE RING HOOPS WITH A 1.5...
+                                </div>
+                                <div class="product-details">Length: 5/16" with 1.5mm Top to 3/8" with 2mm Top</div>
+                            </a>
+
+                            <!-- Product 5 -->
+                            <a href="#" class="product-card">
+                                <img src="https://dummyimage.com/400x400/f8f8f8/333333.png&text=Nose+Hoop" alt="Jewelry"
+                                    class="product-image">
+                                <div class="product-sku">DG14NH6</div>
+                                <div class="product-price-label">As low as:</div>
+                                <div class="product-price">$55.22 / pc - $496.96</div>
+                                <div class="product-alert">
+                                    <span>!</span>
+                                </div>
+                                <div class="product-title">14 KARAT YELLOW GOLD 22G/0.6MM NOSE RING HOOPS WITH A 1.5...
+                                </div>
+                                <div class="product-details">Outer Diameter: 5/16" to 3/8"</div>
+                            </a>
+
+                            <!-- Product 6 -->
+                            <a href="#" class="product-card">
+                                <img src="https://dummyimage.com/400x400/f8f8f8/333333.png&text=L-Shaped+Nose+Stud"
+                                    alt="Jewelry" class="product-image">
+                                <div class="product-sku">SXFR16</div>
+                                <div class="product-price-label">As low as:</div>
+                                <div class="product-price">$1.21 / pc - $19.30</div>
+                                <div class="product-alert">
+                                    <span>!</span>
+                                </div>
+                                <div class="product-title">STERLING SILVER 22G/0.6MM L-SHAPED NOSE STUDS WITH A 3MM...
+                                </div>
+                                <div class="product-details"></div>
+                            </a>
+
+                            <!-- Product 7 -->
+                            <a href="#" class="product-card">
+                                <img src="https://dummyimage.com/400x400/f8f8f8/333333.png&text=Hoop+Earring"
+                                    alt="Jewelry" class="product-image">
+                                <div class="product-sku">PHOZD</div>
+                                <div class="product-price-label">As low as:</div>
+                                <div class="product-price">$1.61</div>
+                                <div class="product-alert">
+                                    <span>!</span>
+                                </div>
+                                <div class="product-title">STERLING SILVER 16G/1.2MM HOOP EARRING WITH 5*3MM...</div>
+                                <div class="product-details">Outer Diameter: 5/16" to 9/16"</div>
+                            </a>
+
+                            <!-- Product 8 -->
+                            <a href="#" class="product-card">
+                                <img src="https://dummyimage.com/400x400/f8f8f8/333333.png&text=Labret+Stud"
+                                    alt="Jewelry" class="product-image">
+                                <div class="product-sku">TLBIO</div>
+                                <div class="product-price-label">As low as:</div>
+                                <div class="product-price">$1.30</div>
+                                <div class="product-alert">
+                                    <span>!</span>
+                                </div>
+                                <div class="product-title">16G/1.2MM WITH 3MM TO 5MM FLAT TOP, SURGICAL STEEL INTERN...
+                                </div>
+                                <div class="product-details">Length: 5/32" with 3mm Top to 3/8" with 3mm Top</div>
+                            </a>
+
+                            <!-- Product 9 -->
+                            <a href="#" class="product-card">
+                                <img src="https://dummyimage.com/400x400/f8f8f8/333333.png&text=Gold+Labret"
+                                    alt="Jewelry" class="product-image">
+                                <div class="product-sku">GILBO</div>
+                                <div class="product-price-label">As low as:</div>
+                                <div class="product-price">$27.09</div>
+                                <div class="product-alert">
+                                    <span>!</span>
+                                </div>
+                                <div class="product-title">10 KARAT YELLOW GOLD LABRET WITH THREADLESS PUSH IN TOP W...
+                                </div>
+                                <div class="product-details">Length: 1/4" with 1.5mm Top to 3/8" with 4mm Top</div>
+                            </a>
+
+                            <!-- Product 10 -->
+                            <a href="#" class="product-card">
+                                <img src="https://dummyimage.com/400x400/f8f8f8/333333.png&text=PTFE+Labret"
+                                    alt="Jewelry" class="product-image">
+                                <div class="product-sku">BILOG</div>
+                                <div class="product-price-label">As low as:</div>
+                                <div class="product-price">$1.35</div>
+                                <div class="product-alert">
+                                    <span>!</span>
+                                </div>
+                                <div class="product-title">CLEAR FLEXI PTFE LABRET, 1.2MM (16G) WITH AN 18KT GOLD...
+                                </div>
+                                <div class="product-details">Length: 1/4" with 1.5mm Top to 3/8" with 3mm Top</div>
+                            </a>
+
+                            <!-- Product 11 -->
+                            <a href="#" class="product-card">
+                                <img src="https://dummyimage.com/400x400/f8f8f8/333333.png&text=Opal+Labret"
+                                    alt="Jewelry" class="product-image">
+                                <div class="product-sku">TLBOP4S</div>
+                                <div class="product-price-label">As low as:</div>
+                                <div class="product-price">$2.89</div>
+                                <div class="product-alert">
+                                    <span>!</span>
+                                </div>
+                                <div class="product-title">16G/1.2MM WITH 4MM SYNTHETIC OPAL BALL, SURGICAL STEEL...
+                                </div>
+                                <div class="product-details">Length: 5/32" to 1/2"</div>
+                            </a>
+
+                            <!-- Product 12 -->
+                            <a href="#" class="product-card">
+                                <img src="https://dummyimage.com/400x400/f8f8f8/333333.png&text=Hinged+Hoop"
+                                    alt="Jewelry" class="product-image">
+                                <div class="product-sku">SGSH53</div>
+                                <div class="product-price-label">As low as:</div>
+                                <div class="product-price">$4.93</div>
+                                <div class="product-alert">
+                                    <span>!</span><span>$</span>
+                                </div>
+                                <div class="product-title">SURGICAL STEEL 16G/1.2MM HINGED SEGMENT HOOP WITH FIVE 1....
+                                </div>
+                                <div class="product-details">Length: 5/16" to 3/8"</div>
+                            </a>
+
+                            <!-- Product 13 -->
+                            <a href="#" class="product-card">
+                                <img src="https://dummyimage.com/400x400/f8f8f8/333333.png&text=Horseshoe+Ring"
+                                    alt="Jewelry" class="product-image">
+                                <div class="product-sku">UCB18CN</div>
+                                <div class="product-price-label">As low as:</div>
+                                <div class="product-price">$1.48</div>
+                                <div class="product-alert">
+                                    <span>!</span>
+                                </div>
+                                <div class="product-title">HIGH POLISH AND GOLD PVD PLATING ASTM F-136 TITANIUM 18G/...
+                                </div>
+                                <div class="product-details">Length: 1/4" to 3/8" with 4mm Top</div>
+                            </a>
+
+                            <!-- Product 14 -->
+                            <a href="#" class="product-card">
+                                <img src="https://dummyimage.com/400x400/f8f8f8/333333.png&text=Horseshoe+Ring"
+                                    alt="Jewelry" class="product-image">
+                                <div class="product-sku">UCB20B3</div>
+                                <div class="product-price-label">As low as:</div>
+                                <div class="product-price">$1.48</div>
+                                <div class="product-alert">
+                                    <span>!</span>
+                                </div>
+                                <div class="product-title">HIGH POLISH AND GOLD PVD PLATING ASTM F-136 TITANIUM 20G/...
+                                </div>
+                                <div class="product-details">Length: 1/4" to 3/8"</div>
+                            </a>
+
+                            <!-- Product 15 -->
+                            <a href="#" class="product-card">
+                                <img src="https://dummyimage.com/400x400/f8f8f8/333333.png&text=Nose+Stud" alt="Jewelry"
+                                    class="product-image">
+                                <div class="product-sku">DGYS29</div>
+                                <div class="product-price-label">As low as:</div>
+                                <div class="product-price">$17.57 / pc - $210.78</div>
+                                <div class="product-alert">
+                                    <span>!</span>
+                                </div>
+                                <div class="product-title">14 KARAT YELLOW GOLD 22G/0.6MM BEND IT TO FIT NOSE STUDS ...
+                                </div>
+                                <div class="product-details">Size: 1.5mm to 2.5mm and 3mm</div>
+                            </a>
+
+                            <!-- Product 16 -->
+                            <a href="#" class="product-card">
+                                <img src="https://dummyimage.com/400x400/f8f8f8/333333.png&text=Nose+Hoop" alt="Jewelry"
+                                    class="product-image">
+                                <div class="product-sku">DG14NH4</div>
+                                <div class="product-price-label">As low as:</div>
+                                <div class="product-price">$37.15 / pc - $334.33</div>
+                                <div class="product-alert">
+                                    <span>!</span>
+                                </div>
+                                <div class="product-title">14 KARAT YELLOW GOLD 22G/0.6MM NOSE RING HOOPS WITH A 1.5...
+                                </div>
+                                <div class="product-details">Length: 5/16" with 1.5mm Top to 3/8" with 2mm Top</div>
+                            </a>
+
+                            <!-- Product 17 -->
+                            <a href="#" class="product-card">
+                                <img src="https://dummyimage.com/400x400/f8f8f8/333333.png&text=Nose+Hoop" alt="Jewelry"
+                                    class="product-image">
+                                <div class="product-sku">DG14NH6</div>
+                                <div class="product-price-label">As low as:</div>
+                                <div class="product-price">$55.22 / pc - $496.96</div>
+                                <div class="product-alert">
+                                    <span>!</span>
+                                </div>
+                                <div class="product-title">14 KARAT YELLOW GOLD 22G/0.6MM NOSE RING HOOPS WITH A 1.5...
+                                </div>
+                                <div class="product-details">Outer Diameter: 5/16" to 3/8"</div>
+                            </a>
+
+                            <!-- Product 18 -->
+                            <a href="#" class="product-card">
+                                <img src="https://dummyimage.com/400x400/f8f8f8/333333.png&text=L-Shaped+Nose+Stud"
+                                    alt="Jewelry" class="product-image">
+                                <div class="product-sku">SXFR16</div>
+                                <div class="product-price-label">As low as:</div>
+                                <div class="product-price">$1.21 / pc - $19.30</div>
+                                <div class="product-alert">
+                                    <span>!</span>
+                                </div>
+                                <div class="product-title">STERLING SILVER 22G/0.6MM L-SHAPED NOSE STUDS WITH A 3MM...
+                                </div>
+                                <div class="product-details"></div>
+                            </a>
+
+                            <!-- Product 19 -->
+                            <a href="#" class="product-card">
+                                <img src="https://dummyimage.com/400x400/f8f8f8/333333.png&text=Hoop+Earring"
+                                    alt="Jewelry" class="product-image">
+                                <div class="product-sku">PHOZD</div>
+                                <div class="product-price-label">As low as:</div>
+                                <div class="product-price">$1.61</div>
+                                <div class="product-alert">
+                                    <span>!</span>
+                                </div>
+                                <div class="product-title">STERLING SILVER 16G/1.2MM HOOP EARRING WITH 5*3MM...</div>
+                                <div class="product-details">Outer Diameter: 5/16" to 9/16"</div>
+                            </a>
+
+                            <!-- Product 20 -->
+                            <a href="#" class="product-card">
+                                <img src="https://dummyimage.com/400x400/f8f8f8/333333.png&text=Labret+Stud"
+                                    alt="Jewelry" class="product-image">
+                                <div class="product-sku">TLBIO</div>
+                                <div class="product-price-label">As low as:</div>
+                                <div class="product-price">$1.30</div>
+                                <div class="product-alert">
+                                    <span>!</span>
+                                </div>
+                                <div class="product-title">16G/1.2MM WITH 3MM TO 5MM FLAT TOP, SURGICAL STEEL INTERN...
+                                </div>
+                                <div class="product-details">Length: 5/32" with 3mm Top to 3/8" with 3mm Top</div>
+                            </a>
+
+                            <!-- Product 21 -->
+                            <a href="#" class="product-card">
+                                <img src="https://dummyimage.com/400x400/f8f8f8/333333.png&text=Gold+Labret"
+                                    alt="Jewelry" class="product-image">
+                                <div class="product-sku">GILBO</div>
+                                <div class="product-price-label">As low as:</div>
+                                <div class="product-price">$27.09</div>
+                                <div class="product-alert">
+                                    <span>!</span>
+                                </div>
+                                <div class="product-title">10 KARAT YELLOW GOLD LABRET WITH THREADLESS PUSH IN TOP W...
+                                </div>
+                                <div class="product-details">Length: 1/4" with 1.5mm Top to 3/8" with 4mm Top</div>
+                            </a>
+
+                            <!-- Product 22 -->
+                            <a href="#" class="product-card">
+                                <img src="https://dummyimage.com/400x400/f8f8f8/333333.png&text=PTFE+Labret"
+                                    alt="Jewelry" class="product-image">
+                                <div class="product-sku">BILOG</div>
+                                <div class="product-price-label">As low as:</div>
+                                <div class="product-price">$1.35</div>
+                                <div class="product-alert">
+                                    <span>!</span>
+                                </div>
+                                <div class="product-title">CLEAR FLEXI PTFE LABRET, 1.2MM (16G) WITH AN 18KT GOLD...
+                                </div>
+                                <div class="product-details">Length: 1/4" with 1.5mm Top to 3/8" with 3mm Top</div>
+                            </a>
+
+                            <!-- Product 23 -->
+                            <a href="#" class="product-card">
+                                <img src="https://dummyimage.com/400x400/f8f8f8/333333.png&text=Opal+Labret"
+                                    alt="Jewelry" class="product-image">
+                                <div class="product-sku">TLBOP4S</div>
+                                <div class="product-price-label">As low as:</div>
+                                <div class="product-price">$2.89</div>
+                                <div class="product-alert">
+                                    <span>!</span>
+                                </div>
+                                <div class="product-title">16G/1.2MM WITH 4MM SYNTHETIC OPAL BALL, SURGICAL STEEL...
+                                </div>
+                                <div class="product-details">Length: 5/32" to 1/2"</div>
+                            </a>
+
+                            <!-- Product 24 -->
+                            <a href="#" class="product-card">
+                                <img src="https://dummyimage.com/400x400/f8f8f8/333333.png&text=Hinged+Hoop"
+                                    alt="Jewelry" class="product-image">
+                                <div class="product-sku">SGSH53</div>
+                                <div class="product-price-label">As low as:</div>
+                                <div class="product-price">$4.93</div>
+                                <div class="product-alert">
+                                    <span>!</span><span>$</span>
+                                </div>
+                                <div class="product-title">SURGICAL STEEL 16G/1.2MM HINGED SEGMENT HOOP WITH FIVE 1....
+                                </div>
+                                <div class="product-details">Length: 5/16" to 3/8"</div>
+                            </a>
+                        </div>
+                    </section>
+
+                    <div class="spacer-180"></div>
+
+                    <section class="feature-rows-section">
+                        <!-- Row 1 -->
+                        <div class="feature-row">
+                            <div class="feature-content">
+                                <h2>Why Pre-Sterilized Jewelry Matters</h2>
+                                <div class="intro-text">
+                                    Professional piercing studios operate on precision and efficiency.<br>
+                                    Pre-sterilized jewelry helps:
+                                </div>
+                                <div class="feature-divider" style="max-width: 380px;"></div>
+                                <ul class="feature-list">
+                                    <li>Reduce preparation time between clients</li>
+                                    <li>Maintain consistent hygiene standards</li>
+                                    <li>Avoid in-house sterilization delays</li>
+                                    <li>Minimize contamination risks</li>
+                                    <li>Support compliance with strict US health regulations</li>
+                                    <li>Reduce liability exposure in regulated states</li>
                                 </ul>
                             </div>
-                        </div>
-                        <div class="feature-image">
-                            <!-- Dummy placeholder for Business handshake -->
-                            <img src="./Built for Professional Accounts image.jpg" alt="B2B Handshake">
-                        </div>
-                    </div>
-                </section>
-
-                <div class="spacer-180"></div>
-
-                <section class="cta-section">
-                    <h2>Restock Faster. Pierce Smarter.</h2>
-                    <div class="cta-subtitle">Streamline your workflow with clinical-grade products trusted by US
-                        piercers for over two decades.</div>
-                    <a href="#" class="cta-btn">Start Your Sterilized Wholesale Order</a>
-                </section>
-
-                <section class="testimonials-section">
-                    <h2>What Professional Piercers Say</h2>
-                    <div class="testimonials-grid">
-                        <div class="testimonial-card">
-                            <div class="testimonial-author">Carrie G. | Piercing Studio | United States</div>
-                            <div class="testimonial-stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
-                            <div class="testimonial-text">Love this company ! They always answer in a timely manner! And
-                                orders are always shipped quickly! Thank you guys for being so awesome</div>
+                            <div class="feature-image">
+                                <!-- Dummy placeholder for Sterilization machine -->
+                                <img src="./Why Pre-Sterilized Jewelry Matters image.jpg" alt="Sterilization Machine">
+                            </div>
                         </div>
 
-                        <div class="testimonial-card">
-                            <div class="testimonial-author">Daniel M. | Wholesale | United States</div>
-                            <div class="testimonial-stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
-                            <div class="testimonial-text">Everything on time, best piercing supplies</div>
-                        </div>
+                        <!-- Row 2 -->
+                        <div class="feature-row reverse">
+                            <div class="feature-content">
+                                <h2>Built for Professional Accounts</h2>
+                                <div class="intro-text">
+                                    International Silver operates exclusively as a B2B supplier.<br>
+                                    We serve licensed piercing studios, medical aesthetic practices,<br>
+                                    and professional retailers across the US and globally.
+                                </div>
+                                <div class="feature-divider"></div>
 
-                        <div class="testimonial-card">
-                            <div class="testimonial-author">Gabrielle D. | General | Australia</div>
-                            <div class="testimonial-stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
-                            <div class="testimonial-text">Great service! No notes Less detailed category selection when
-                                looking for jewelry types</div>
+                                <div class="feature-list-flex" style="display: flex; gap: 30px;">
+                                    <ul class="feature-list" style="flex: 1;">
+                                        <li>Low minimum order of $99</li>
+                                        <li>20% discount on first order</li>
+                                        <li>Up to 30% discount on volume</li>
+                                        <li>7-Day Satisfaction Guarantee</li>
+                                    </ul>
+                                    <ul class="feature-list" style="flex: 1;">
+                                        <li>Free shipping over $150 within<br>48 US states</li>
+                                        <li>Secure payment via PayPal &<br>credit card</li>
+                                    </ul>
+                                </div>
+                            </div>
+                            <div class="feature-image">
+                                <!-- Dummy placeholder for Business handshake -->
+                                <img src="./Built for Professional Accounts image.jpg" alt="B2B Handshake">
+                            </div>
                         </div>
-                    </div>
-                </section>
+                    </section>
 
-                <div class="spacer-120"></div>
+                    <div class="spacer-180"></div>
+
+                    <section class="cta-section">
+                        <h2>Restock Faster. Pierce Smarter.</h2>
+                        <div class="cta-subtitle">Streamline your workflow with clinical-grade products trusted by US
+                            piercers for over two decades.</div>
+                        <a href="#" class="cta-btn">Start Your Sterilized Wholesale Order</a>
+                    </section>
+
+                    <section class="testimonials-section">
+                        <h2>What Professional Piercers Say</h2>
+                        <div class="testimonials-grid">
+                            <div class="testimonial-card">
+                                <div class="testimonial-author">Carrie G. | Piercing Studio | United States</div>
+                                <div class="testimonial-stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+                                <div class="testimonial-text">Love this company ! They always answer in a timely manner!
+                                    And
+                                    orders are always shipped quickly! Thank you guys for being so awesome</div>
+                            </div>
+
+                            <div class="testimonial-card">
+                                <div class="testimonial-author">Daniel M. | Wholesale | United States</div>
+                                <div class="testimonial-stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+                                <div class="testimonial-text">Everything on time, best piercing supplies</div>
+                            </div>
+
+                            <div class="testimonial-card">
+                                <div class="testimonial-author">Gabrielle D. | General | Australia</div>
+                                <div class="testimonial-stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+                                <div class="testimonial-text">Great service! No notes Less detailed category selection
+                                    when
+                                    looking for jewelry types</div>
+                            </div>
+                        </div>
+                    </section>
+
+                    <div class="spacer-120"></div>
+
+                </div> <!-- END .intl-silver-landing -->
+                <!-- ========================================================================================== -->
+                <!-- STOP COPYING HTML HERE                                                                     -->
+                <!-- ========================================================================================== -->
 
             </div>
         </main>

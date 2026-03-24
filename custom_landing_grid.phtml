@@ -1,0 +1,113 @@
+<?php
+/**
+ * Custom Magento 2 Product List Widget Template for International Silver Landing Page
+ * 
+ * To use this: 
+ * 1. Place this file in Magento theme at: 
+ *    app/design/frontend/<Vendor>/<Theme>/Magento_CatalogWidget/templates/product/widget/content/custom_landing_grid.phtml
+ * 2. When creating the "Catalog Products List" Widget in the Admin CMS, select this file under the "Template" dropdown.
+ *
+ * @var \Magento\CatalogWidget\Block\Product\ProductsList $block
+ * @var \Magento\Framework\Escaper $escaper
+ */
+?>
+<?php if ($exist = ($block->getProductCollection() && $block->getProductCollection()->getSize())): ?>
+<?php
+    $items = $block->getProductCollection()->getItems();
+    // 'category_page_grid' is usually the standard square grid image ID configured in view.xml
+    $imageDisplayArea = 'category_page_grid';
+?>
+<div class="product-grid">
+    <?php foreach ($items as $_item): ?>
+    <?php
+        // ----------------------------------------------------------------------
+        // GETTING REAL DATA FROM THE MAGENTO DATABASE
+        // ----------------------------------------------------------------------
+        $productUrl = $block->getProductUrl($_item);
+        $productName = $escaper->escapeHtml($_item->getName());
+        $productSku = $escaper->escapeHtml($_item->getSku());
+
+
+        // This gets the Magento pricing block (handles tier pricing, sale prices, rules, etc.)
+        $productPriceHtml = $block->getProductPriceHtml(
+            $_item,
+            \Magento\Catalog\Pricing\Price\FinalPrice::PRICE_CODE
+        );
+
+        // Getting the Product Image URL from Magento's image builder
+        $productImage = $block->getImage($_item, $imageDisplayArea);
+        $imageUrl = $productImage->getImageUrl();
+
+        // --- DYNAMIC LOGIC FOR LABELS AND ALERTS ---
+        // 1. "As low as:" logic
+        // True if product is configurable, grouped, bundle, or has tier pricing.
+        $showAsLowAs = ($_item->getTypeId() !== \Magento\Catalog\Model\Product\Type::TYPE_SIMPLE || $_item->getTierPrices());
+
+        // 2. "New Product" Alert Badge (!) logic
+        $isNew = false;
+        $newsFrom = $_item->getNewsFromDate();
+        $newsTo = $_item->getNewsToDate();
+        if ($newsFrom || $newsTo) {
+            $today = strtotime(date('Y-m-d H:i:s'));
+            $timeFrom = $newsFrom ? strtotime($newsFrom) : 0;
+            $timeTo = $newsTo ? strtotime($newsTo) : 2147483647; // Max time
+
+            if ($today >= $timeFrom && $today <= $timeTo) {
+                $isNew = true;
+            }
+        }
+?>
+
+    <!-- ---------------------------------------------------------------- -->
+    <!-- OUR EXACT CUSTOM HTML DESIGN (From test-landing-page.html)       -->
+    <!-- ---------------------------------------------------------------- -->
+    <a href="<?= $escaper->escapeUrl($productUrl)?>" class="product-card">
+
+        <img src="<?= $escaper->escapeUrl($imageUrl)?>" alt="<?= $productName?>" class="product-image">
+
+        <div class="product-sku">
+            <?= $productSku?>
+        </div>
+
+        <!-- Conditional "As low as:" text -->
+        <?php if ($showAsLowAs): ?>
+        <div class="product-price-label">
+            <?= $escaper->escapeHtml(__('As low as:'))?>
+        </div>
+        <?php
+        else: ?>
+        <div class="product-price-label">&nbsp;</div> <!-- Keeps the grid spacing even -->
+        <?php
+        endif; ?>
+
+        <!-- Outputting Magento's dynamically calculated price HTML -->
+        <div class="product-price">
+            <?= /* @noEscape */$productPriceHtml?>
+        </div>
+
+        <!-- ALERT/BADGE TAGS -->
+        <!-- Displays the ! span only if the product is marked as "New" -->
+        <div class="product-alert">
+            <?php if ($isNew): ?>
+            <span>!</span>
+            <?php
+        endif; ?>
+        </div>
+
+        <div class="product-title">
+            <?= $productName?>
+        </div>
+
+        <!-- PRODUCT DETAILS -->
+        <!-- Pushing standard Magento Short Description into our custom div -->
+        <div class="product-details">
+            <?= /* @noEscape */$_item->getShortDescription()?>
+        </div>
+
+    </a>
+
+    <?php
+    endforeach; ?>
+</div>
+<?php
+endif; ?>
